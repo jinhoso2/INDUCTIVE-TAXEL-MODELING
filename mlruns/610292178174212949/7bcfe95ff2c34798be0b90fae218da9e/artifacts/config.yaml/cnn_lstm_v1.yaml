@@ -1,0 +1,37 @@
+# 1. Experiment Setup
+run_name: "cnn_lstm_v1_run"
+experiment_name: "InductiveTaxelModeling"
+
+# 2. File Paths
+paths:
+  data_file: "data/processed/gp_sequences_k10_n100k.parquet" # 예시 경로
+  output_dir: "models/cnn_lstm_v1"
+
+# 3. Model Type
+model_type: "cnn_lstm"
+
+# 4. Model Parameters (cnn_lstm_v1 specific)
+model_params:
+  k: "auto"                 # 'auto' 또는 정수 (e.g., 10)
+  input_channels: 6         # (pos_x, pos_y, pos_z, force, time_normalized, mask)
+  output_dim: 3             # (delta_x, delta_y, delta_z)
+  cnn_out_channels: 64
+  cnn_kernel_size: 3
+  lstm_hidden_size: 128
+  lstm_num_layers: 2
+  dropout_rate: 0.3
+
+# 5. Training Parameters
+training:
+  device: "auto"
+  epochs: 300
+  batch_size: 64
+  learning_rate: 0.001
+  test_split_ratio: 0.2
+  seed: 42
+  debug_sample_size: -1 # -1로 설정하면 전체 데이터 사용
+  
+  # [NEW] Early Stopping
+  # Val Loss가 이 epoch 횟수 동안 개선되지 않으면 학습을 조기 종료합니다.
+  # 0 또는 음수로 설정하면 비활성화됩니다.
+  patience: 20

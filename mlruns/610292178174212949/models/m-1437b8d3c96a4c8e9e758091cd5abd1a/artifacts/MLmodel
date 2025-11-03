@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/samsung/Desktop/ARMLAB/Inductive sensor/inductive-taxel-modeling/mlruns/610292178174212949/models/m-1437b8d3c96a4c8e9e758091cd5abd1a/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.11.14
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.5.1
+mlflow_version: 3.5.1
+model_id: m-1437b8d3c96a4c8e9e758091cd5abd1a
+model_size_bytes: 615036
+model_uuid: m-1437b8d3c96a4c8e9e758091cd5abd1a
+prompts: null
+run_id: 7003b121f2894767bfd2c7c7561ab1d4
+utc_time_created: '2025-10-30 02:30:42.755978'

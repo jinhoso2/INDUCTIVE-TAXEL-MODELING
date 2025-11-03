@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/samsung/Desktop/ARMLAB/Inductive sensor/inductive-taxel-modeling/mlruns/610292178174212949/models/m-bcb0005135c04f67be6438b26bba89f0/artifacts
+creation_timestamp: 1762157989155
+experiment_id: '610292178174212949'
+last_updated_timestamp: 1762157999357
+model_id: m-bcb0005135c04f67be6438b26bba89f0
+model_type: null
+name: model
+source_run_id: da3ed35d295440de961e633d8914f58f
+status: 2
+status_message: null

@@ -1,0 +1,32 @@
+
+# 4d data generator
+python -m inductive_taxel_modeling.data.make_combined_data --input_dir "data/raw/20250820_120616_evm_oval_star_r" --output_file "data/interim/combined_oval_star.parquet"
+
+#Gaussian processor training
+python -m inductive_taxel_modeling.data.build_gp_model --input_file "data/interim/combined_oval_star.parquet" --output_model "models/gp_model_oval_star.pkl" --output_scaler "models/gp_scaler_oval_star.pkl"
+
+#data generator
+python -m inductive_taxel_modeling.data.generate_training_data --model_path "models/gp_model_oval_star.pkl" --scaler_path "models/gp_scaler_oval_star.pkl" --output_file "data/processed/gp_sequences_k10_n100k.parquet" --k 10 --n 1000000
+
+#run train.py
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_lstm_v1_large_data.yaml 
+
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_lstm_v1.yaml;
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_lstm_v1_100k_data.yaml;
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_mlp_v1.yaml;
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_mlp_v1_100k_data.yaml
+
+python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_lstm_v1.yaml; python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_lstm_v1_100k_data.yaml; python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_mlp_v1.yaml; python -m inductive_taxel_modeling.modeling.train --config .\config\cnn_mlp_v1_100k_data.yaml      
+
+
+#draw a graph for prediction result
+python -m inductive_taxel_modeling.modeling.compare_models --run_ids <lstm_run_id> <mlp_run_id> --samples 100
+
+python -m inductive_taxel_modeling.modeling.compare_models --run_ids 503c852c10b74c949e0a9c17513cd69e 0f89e80984f84252aba1827f84df2078 --samples 100
+
+
+tensorboard --logdir=reports
+
+#draw prediction-actual comparison graph
+python batch_plot_predictions.py
+python batch_plot_predictions.py --search-dir ./reports

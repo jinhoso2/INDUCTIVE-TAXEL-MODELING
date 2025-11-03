@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/samsung/Desktop/ARMLAB/Inductive sensor/inductive-taxel-modeling/mlruns/610292178174212949/e71b8757653946d6a9cda9a5866c43b2/artifacts
+end_time: 1761696607762
+entry_point_name: ''
+experiment_id: '610292178174212949'
+lifecycle_stage: active
+run_id: e71b8757653946d6a9cda9a5866c43b2
+run_name: cnn_lstm_v1_run
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761696590615
+status: 3
+tags: []
+user_id: samsung

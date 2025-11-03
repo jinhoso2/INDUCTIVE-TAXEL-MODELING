@@ -1,0 +1,32 @@
+# 1. Experiment Setup
+run_name: "cnn_mlp_v1_run" # [NEW] CNN-MLP model run
+experiment_name: "InductiveTaxelModeling"
+
+# 2. File Paths
+paths:
+  data_file: "data/processed/gp_sequences_k10_n100k.parquet"
+  output_dir: "models/cnn_mlp_v1" # [NEW] Model output path
+
+# 3. Model Type
+model_type: "cnn_mlp" # [NEW] Registered name in models.py
+
+# 4. Model Parameters (cnn_mlp_v1 specific)
+# These are used by the CnnMlpModel class
+model_params:
+  k: "auto"
+  input_channels: 6
+  output_dim: 3
+  cnn_out_channels: 64   # Passed to CnnMlpModel
+  cnn_kernel_size: 3    # Passed to CnnMlpModel
+  dropout_rate: 0.3
+
+# 5. Training Parameters
+training:
+  device: "auto"
+  epochs: 500
+  batch_size: 64
+  learning_rate: 0.001
+  test_split_ratio: 0.2
+  seed: 42
+  debug_sample_size: 100000 # Start with debug size
+  patience: 20

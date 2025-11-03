@@ -1,0 +1,14 @@
+artifact_uri: mlruns/1/6d24f792429942ec89642dcee570624f/artifacts
+end_time: 1761692854980
+entry_point_name: ''
+experiment_id: '1'
+lifecycle_stage: active
+run_id: 6d24f792429942ec89642dcee570624f
+run_name: CNN_LSTM_v1_k10_debug
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761692840780
+status: 3
+tags: []
+user_id: samsung

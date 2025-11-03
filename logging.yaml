@@ -1,0 +1,34 @@
+# logging.yaml
+version: 1
+disable_existing_loggers: False
+
+formatters:
+  simple:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO       # <-- 이 부분을 WARNING에서 INFO로 변경!
+    formatter: simple
+    stream: ext://sys.stdout
+
+  file:
+    class: logging.handlers.RotatingFileHandler
+    level: INFO
+    formatter: simple
+    filename: reports/temp/output.log # 임시 경로, train.py가 덮어쓸 것임
+    maxBytes: 10485760 # 10MB
+    backupCount: 3
+    encoding: utf8
+
+loggers:
+  inductive_taxel_modeling: # 우리 프로젝트의 메인 로거 이름
+    level: INFO
+    handlers: [console, file]
+    propagate: no # 루트 로거로 전파하지 않음
+
+root: # 기본 (다른 라이브러리) 로거
+  level: WARNING # 다른 라이브러리 로그는 WARNING 이상만 표시
+  handlers: [console]

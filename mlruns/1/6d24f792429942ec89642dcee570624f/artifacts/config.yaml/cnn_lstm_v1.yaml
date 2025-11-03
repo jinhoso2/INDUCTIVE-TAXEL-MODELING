@@ -1,0 +1,33 @@
+# config/cnn_lstm_v1.yaml
+
+# 1. Experiment Name
+run_name: "CNN_LSTM_v1_k10_debug" # (Run name changed for clarity)
+
+# 2. File Paths
+paths:
+  data_file: "data/processed/gp_sequences_k10_n10k.parquet"
+  output_dir: "models/temp" 
+
+# 3. Model Selection
+model_type: "cnn_lstm" # (e.g., cnn_lstm, mlp)
+
+# 4. Model Parameters
+model_params:
+  k: 10 # "auto" or a number (e.g., 10)
+  n_features_inductance: 1
+  n_features_position: 4
+  cnn_out_channels: 32
+  lstm_hidden_size: 64
+
+# 5. Training Parameters
+training:
+  device: "auto"
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.001
+  test_split_ratio: 0.2
+  seed: 42
+  # [NEW] Add this line to sample data
+  # Set to -1 or remove to use all data
+  debug_sample_size: 100
+
